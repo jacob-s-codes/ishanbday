@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Berkeley, California | Ishan's Birthday",
-  description: "A little map of Berkeley, California, made for a very good day.",
+  title: "Happy Birthday Ishan!",
+  description: "🎉🎂🎁🐻",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
