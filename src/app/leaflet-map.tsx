@@ -147,6 +147,58 @@ export default function LeafletMap() {
           />
         </Popup>
       </Marker>
+      <Marker position={[37.882105, -122.26762]} icon={birthdayPin}>
+        <Popup maxWidth={1240} minWidth={0}>
+          <video
+            src="/breakfast.mp4"
+            autoPlay
+            loop
+            className="block rounded-md"
+            style={{
+              aspectRatio: "9 / 16",
+              width: "auto",
+              height: "min(80dvh, 1000px)",
+              maxWidth: "calc(100vw - 80px)",
+              objectFit: "contain",
+            }}
+          />
+        </Popup>
+      </Marker>
+      <Marker position={[37.8718, -122.250816]} icon={birthdayPin}>
+        <Popup maxWidth={1240} minWidth={0}>
+          <video
+            src="/game.mp4"
+            autoPlay
+            loop
+            className="block rounded-md"
+            style={{
+              aspectRatio: "9 / 16",
+              width: "auto",
+              height: "min(80dvh, 1000px)",
+              maxWidth: "calc(100vw - 80px)",
+              objectFit: "contain",
+            }}
+          />
+        </Popup>
+      </Marker>
+      <Marker position={[37.8676999, -122.2601111]} icon={birthdayPin}>
+        <Popup maxWidth={1240} minWidth={0}>
+          <video
+            src="/driving.mp4"
+            autoPlay
+            loop
+            className="block rounded-md"
+            style={{
+              aspectRatio: "9 / 16",
+              width: "auto",
+              height: "min(80dvh, 1000px)",
+              maxWidth: "calc(100vw - 80px)",
+              objectFit: "contain",
+            }}
+          />
+        </Popup>
+      </Marker>
     </MapContainer>
+    
   );
 }
