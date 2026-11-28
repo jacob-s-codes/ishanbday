@@ -1,0 +1,96 @@
+"use client";
+
+import { useEffect } from "react";
+import L from "leaflet";
+import {
+  MapContainer,
+  Marker,
+  Popup,
+  TileLayer,
+  useMap,
+} from "react-leaflet";
+import type { LatLngBoundsExpression } from "leaflet";
+
+const berkeleyCenter: [number, number] = [37.8715, -122.273];
+const markerPosition: [number, number] = [37.8672629, -122.2603811];
+const cartoApiKey = process.env.NEXT_PUBLIC_CARTO_API_KEY ?? "";
+const bayAreaBounds: LatLngBoundsExpression = [
+  [36.8, -123.3],
+  [38.8, -121.3],
+];
+
+if (!cartoApiKey) {
+  throw new Error("Set NEXT_PUBLIC_CARTO_API_KEY to load CARTO map tiles.");
+}
+
+function BayAreaZoomLimit() {
+  const map = useMap();
+
+  useEffect(() => {
+    const updateMinimumZoom = () => {
+      const minimumZoom = map.getBoundsZoom(bayAreaBounds);
+      map.setMinZoom(minimumZoom);
+
+      if (map.getZoom() < minimumZoom) {
+        map.setZoom(minimumZoom);
+      }
+    };
+
+    updateMinimumZoom();
+    map.on("resize", updateMinimumZoom);
+
+    return () => {
+      map.off("resize", updateMinimumZoom);
+    };
+  }, [map]);
+
+  return null;
+}
+
+const birthdayPin = L.icon({
+  iconUrl: "/pin-removebg-preview.png",
+  iconSize: [84, 56],
+  iconAnchor: [42, 52],
+  popupAnchor: [0, -50],
+});
+
+export default function LeafletMap() {
+  return (
+    <MapContainer
+      center={berkeleyCenter}
+      zoom={13}
+      scrollWheelZoom
+      maxBounds={bayAreaBounds}
+      maxBoundsViscosity={1}
+      zoomControl={false}
+      doubleClickZoom={false}
+      keyboard={false}
+      className="z-20 w-full"
+      style={{ height: "100dvh" }}
+    >
+      <BayAreaZoomLimit />
+      <TileLayer
+        attribution='&copy; <a href="https://carto.com/">CARTO</a>'
+        url={`https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${encodeURIComponent(cartoApiKey)}`}
+      />
+      <Marker position={markerPosition} icon={birthdayPin}>
+        <Popup maxWidth={1240} minWidth={0}>
+          <video
+            src="/halloween.mp4"
+            autoPlay
+            muted
+            loop
+            className="block rounded-md"
+            style={{
+              aspectRatio: "9 / 16",
+              width: "auto",
+              height: "min(80dvh, 1000px)",
+              maxWidth: "calc(100vw - 80px)",
+              objectFit: "contain",
+            }}
+          />
+        </Popup>
+      </Marker>
+    </MapContainer>
+  );
+}
