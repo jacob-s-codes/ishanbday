@@ -19,10 +19,6 @@ const bayAreaBounds: LatLngBoundsExpression = [
   [38.8, -121.3],
 ];
 
-if (!cartoApiKey) {
-  throw new Error("Set NEXT_PUBLIC_CARTO_API_KEY to load CARTO map tiles.");
-}
-
 function BayAreaZoomLimit() {
   const map = useMap();
 
@@ -69,10 +65,20 @@ export default function LeafletMap() {
       style={{ height: "100dvh" }}
     >
       <BayAreaZoomLimit />
-      <TileLayer
-        attribution='&copy; <a href="https://carto.com/">CARTO</a>'
-        url={`https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${encodeURIComponent(cartoApiKey)}`}
-      />
+      {cartoApiKey ? (
+        <TileLayer
+          attribution='&copy; <a href="https://carto.com/">CARTO</a>'
+          url={`https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${encodeURIComponent(cartoApiKey)}`}
+        />
+      ) : (
+        <div
+          role="alert"
+          className="absolute left-4 top-4 z-[1000] max-w-sm rounded-lg bg-white px-4 py-3 text-sm text-zinc-800 shadow-lg"
+        >
+          Map tiles unavailable. Set NEXT_PUBLIC_CARTO_API_KEY in Vercel and
+          redeploy.
+        </div>
+      )}
       <Marker position={markerPosition} icon={birthdayPin}>
         <Popup maxWidth={1240} minWidth={0}>
           <video

@@ -22,7 +22,9 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Map tiles
 
-The Berkeley map uses CARTO Voyager tiles. Set `NEXT_PUBLIC_CARTO_API_KEY` in `.env.local` (see `.env.example`) to load them.
+The Berkeley map uses CARTO Voyager tiles. Set `NEXT_PUBLIC_CARTO_API_KEY` in `.env.local` (see `.env.example`) to load them locally. For Vercel, add the same variable under **Project Settings → Environment Variables** for Production and Preview, then redeploy.
+
+The map requests tiles directly from the browser, so this key is visible in network requests. Use a CARTO key restricted to your site's allowed origins; do not use a secret server-side credential here.
 
 ## Learn More
 
