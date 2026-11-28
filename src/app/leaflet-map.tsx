@@ -78,7 +78,23 @@ export default function LeafletMap() {
           <video
             src="/halloween.mp4"
             autoPlay
-            muted
+            loop
+            className="block rounded-md"
+            style={{
+              aspectRatio: "9 / 16",
+              width: "auto",
+              height: "min(80dvh, 1000px)",
+              maxWidth: "calc(100vw - 80px)",
+              objectFit: "contain",
+            }}
+          />
+        </Popup>
+      </Marker>
+      <Marker position={[37.8691, -122.2596]} icon={birthdayPin}>
+        <Popup maxWidth={1240} minWidth={0}>
+          <video
+            src="/drag.mp4"
+            autoPlay
             loop
             className="block rounded-md"
             style={{
