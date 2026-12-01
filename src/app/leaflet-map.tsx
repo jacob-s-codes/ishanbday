@@ -130,6 +130,23 @@ export default function LeafletMap() {
           />
         </Popup>
       </Marker>
+      <Marker position={[37.872999, -122.259088]} icon={birthdayPin}>
+        <Popup maxWidth={1240} minWidth={0}>
+          <video
+            src="/otherglade.mp4"
+            autoPlay
+            loop
+            className="block rounded-md"
+            style={{
+              aspectRatio: "9 / 16",
+              width: "auto",
+              height: "min(80dvh, 1000px)",
+              maxWidth: "calc(100vw - 80px)",
+              objectFit: "contain",
+            }}
+          />
+        </Popup>
+      </Marker>
       <Marker position={[37.872269, -122.259880]} icon={birthdayPin}>
         <Popup maxWidth={1240} minWidth={0}>
           <video
@@ -170,6 +187,51 @@ export default function LeafletMap() {
             src="/game.mp4"
             autoPlay
             loop
+            className="block rounded-md"
+            style={{
+              aspectRatio: "9 / 16",
+              width: "auto",
+              height: "min(80dvh, 1000px)",
+              maxWidth: "calc(100vw - 80px)",
+              objectFit: "contain",
+            }}
+          />
+        </Popup>
+      </Marker>
+      <Marker position={[37.7822, -122.4468]} icon={birthdayPin}>
+        <Popup maxWidth={1240} minWidth={0}>
+          <img
+            src="/target.png"
+            className="block rounded-md"
+            style={{
+              aspectRatio: "9 / 16",
+              width: "auto",
+              height: "min(80dvh, 1000px)",
+              maxWidth: "calc(100vw - 80px)",
+              objectFit: "contain",
+            }}
+          />
+        </Popup>
+      </Marker>
+      <Marker position={[37.8752, -122.2386]} icon={birthdayPin}>
+        <Popup maxWidth={1240} minWidth={0}>
+          <img
+            src="/botanical.jpg"
+            className="block rounded-md"
+            style={{
+              aspectRatio: "9 / 16",
+              width: "auto",
+              height: "min(80dvh, 1000px)",
+              maxWidth: "calc(100vw - 80px)",
+              objectFit: "contain",
+            }}
+          />
+        </Popup>
+      </Marker>
+      <Marker position={[37.87076, -122.2608]} icon={birthdayPin}>
+        <Popup maxWidth={1240} minWidth={0}>
+          <img
+            src="/walk.jpg"
             className="block rounded-md"
             style={{
               aspectRatio: "9 / 16",
